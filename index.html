@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ללמוד איך לחשוב - 37 ימים</title>
+    <title>ללמוד איך לחשוב - 37 ימים לחשיבה טובה יותר</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -15,115 +15,76 @@
             --accent-hover: #0077ED;
             --success: #34c759;
             --orange: #ff9500;
-            --border: rgba(0,0,0,0.04);
-            --shadow: 0 2px 12px rgba(0,0,0,0.08);
-            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
-            --radius: 16px;
-            --radius-lg: 24px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Heebo', -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text-primary);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.8);
-            backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .header-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 12px 24px;
+        /* Landing Page */
+        .landing {
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
         }
 
-        .logo {
-            font-size: 21px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        /* Hero */
+        .hero {
+            padding: 80px 24px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .streak-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
             background: linear-gradient(135deg, #fff7ed, #ffedd5);
             border-radius: 20px;
             font-size: 14px;
             font-weight: 600;
             color: #c2410c;
+            margin-bottom: 24px;
         }
 
-        .avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-
-        /* Main */
-        main {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 100px 24px 80px;
-        }
-
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 40px 0 60px;
-        }
-
-        .hero-title {
-            font-size: 48px;
-            font-weight: 700;
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
             letter-spacing: -0.02em;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent), #5856d6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-subtitle {
-            font-size: 19px;
+            font-size: 20px;
             color: var(--text-secondary);
-            margin-bottom: 32px;
+            max-width: 600px;
+            margin: 0 auto 40px;
         }
 
         .hero-cta {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 14px 28px;
+            gap: 10px;
+            padding: 16px 32px;
             background: var(--accent);
             color: white;
             border: none;
             border-radius: 980px;
-            font-size: 16px;
-            font-weight: 500;
+            font-size: 18px;
+            font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
             transition: all 0.3s ease;
         }
 
@@ -132,838 +93,390 @@
             transform: scale(1.02);
         }
 
-        /* Streak */
-        .streak-section {
-            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            margin-bottom: 60px;
+        .hero-secondary {
+            display: block;
+            margin-top: 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
             display: flex;
-            align-items: center;
-            gap: 24px;
+            justify-content: center;
+            gap: 48px;
+            padding: 40px 24px;
+            background: var(--text-primary);
+            color: white;
             flex-wrap: wrap;
         }
 
-        .streak-icon { font-size: 48px; }
-
-        .streak-info h3 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #c2410c;
-        }
-
-        .streak-info p {
-            color: #9a3412;
-            font-size: 14px;
-        }
-
-        .streak-days {
-            display: flex;
-            gap: 8px;
-            margin-right: auto;
-        }
-
-        .streak-day {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 600;
-            background: rgba(255,255,255,0.5);
-            color: #9a3412;
-        }
-
-        .streak-day.done { background: #f97316; color: white; }
-        .streak-day.today { background: white; box-shadow: 0 0 0 2px #f97316; }
-
-        /* Section */
-        .section {
-            margin-bottom: 60px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 24px;
-        }
-
-        .section-title {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .section-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 15px;
-        }
-
-        /* Progress */
-        .progress-section {
-            background: var(--bg-secondary);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            margin-bottom: 32px;
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .progress-bar {
-            height: 8px;
-            background: rgba(0,0,0,0.1);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--accent);
-            border-radius: 4px;
-            transition: width 0.5s ease;
-        }
-
-        /* Days Grid */
-        .days-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }
-
-        .day-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-        }
-
-        .day-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-            border-color: transparent;
-        }
-
-        .day-card.completed {
-            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
-            border-color: var(--success);
-        }
-
-        .day-card.current {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
-        }
-
-        .day-card.locked {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .day-card.locked:hover {
-            transform: none;
-            box-shadow: none;
-        }
-
-        .day-number {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: var(--bg-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .day-card.completed .day-number {
-            background: var(--success);
-            color: white;
-        }
-
-        .day-card.current .day-number {
-            background: var(--accent);
-            color: white;
-        }
-
-        .day-content {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .day-title {
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 4px;
-        }
-
-        .day-desc {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .day-status {
-            font-size: 20px;
-            margin-top: 8px;
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-
-        @media (max-width: 768px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .days-grid { grid-template-columns: 1fr; }
-            .hero-title { font-size: 36px; }
-            .streak-section { flex-direction: column; text-align: center; }
-            .streak-days { margin: 16px 0 0; }
-        }
-
-        .stat-card {
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            padding: 24px;
+        .stat {
             text-align: center;
         }
 
-        .stat-value {
-            font-size: 32px;
+        .stat-number {
+            font-size: 36px;
             font-weight: 700;
         }
 
         .stat-label {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            padding: 24px;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal {
-            background: white;
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 560px;
-            max-height: 90vh;
-            overflow-y: auto;
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-        }
-
-        .modal-overlay.active .modal {
-            transform: scale(1);
-        }
-
-        .modal-header {
-            padding: 24px 24px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-        }
-
-        .modal-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        .modal-title {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .modal-meta {
             font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .features-subtitle {
+            text-align: center;
             color: var(--text-secondary);
-            margin-top: 4px;
+            font-size: 18px;
+            margin-bottom: 60px;
         }
 
-        .modal-desc {
-            padding: 16px 24px;
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.7;
-            border-bottom: 1px solid var(--border);
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
         }
 
-        .modal-body {
-            padding: 24px;
-        }
-
-        /* Player */
-        .player {
+        .feature-card {
+            padding: 32px;
             background: var(--bg-secondary);
-            border-radius: var(--radius);
-            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
         }
 
-        .player-time {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-secondary);
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 600;
             margin-bottom: 8px;
         }
 
-        .player-progress {
-            height: 6px;
-            background: rgba(0,0,0,0.1);
-            border-radius: 3px;
-            cursor: pointer;
-            margin-bottom: 24px;
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
         }
 
-        .player-progress-fill {
-            height: 100%;
-            background: var(--accent);
-            border-radius: 3px;
-            width: 0%;
+        /* How it works */
+        .how-it-works {
+            padding: 80px 24px;
+            background: var(--bg-secondary);
         }
 
-        .player-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 28px;
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 60px;
         }
 
-        .control-btn {
-            background: none;
-            border: none;
-            font-size: 22px;
-            cursor: pointer;
-            color: var(--text-primary);
-            opacity: 0.6;
-            transition: all 0.2s;
-        }
-
-        .control-btn:hover { opacity: 1; }
-
-        .play-btn {
-            width: 60px;
-            height: 60px;
-            background: var(--text-primary);
-            color: white;
-            border-radius: 50%;
-            font-size: 22px;
-            opacity: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .play-btn:hover { transform: scale(1.05); }
-
-        .speed-btn {
-            background: white;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 980px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 16px;
-        }
-
-        .modal-footer {
-            padding: 0 24px 24px;
-            display: flex;
-            gap: 12px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 14px;
-            border-radius: 980px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-        }
-
-        .btn-primary { background: var(--accent); color: white; }
-        .btn-primary:hover { background: var(--accent-hover); }
-        .btn-secondary { background: var(--bg-secondary); color: var(--text-primary); }
-
-        /* Celebration */
-        .celebration {
-            position: fixed;
-            inset: 0;
-            background: white;
+        .steps {
+            max-width: 800px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
+            gap: 32px;
+        }
+
+        .step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
-        .celebration.show { opacity: 1; visibility: visible; }
-
-        .celebration-emoji {
-            font-size: 80px;
-            margin-bottom: 20px;
-            animation: pop 0.5s ease;
+        .step-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
-        @keyframes pop {
-            0% { transform: scale(0); }
-            70% { transform: scale(1.2); }
-            100% { transform: scale(1); }
+        .step-content p {
+            color: var(--text-secondary);
         }
 
-        .celebration h2 { font-size: 40px; font-weight: 700; margin-bottom: 8px; }
-        .celebration p { font-size: 18px; color: var(--text-secondary); margin-bottom: 40px; }
+        /* What you'll learn */
+        .topics {
+            padding: 80px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
 
-        .celebration-stats { display: flex; gap: 48px; margin-bottom: 40px; }
-        .celebration-stat { text-align: center; }
-        .celebration-stat-value { font-size: 40px; font-weight: 700; color: var(--accent); }
-        .celebration-stat-label { font-size: 14px; color: var(--text-secondary); }
+        .topics h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .topics-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .topic-tag {
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-tag span {
+            font-size: 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 24px;
+            background: linear-gradient(135deg, var(--accent), #5856d6);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: white;
+            color: var(--accent);
+            border: none;
+            border-radius: 980px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero-subtitle { font-size: 17px; }
+            .features h2, .how-it-works h2, .topics h2, .cta-section h2 { font-size: 28px; }
+            .stats-bar { gap: 32px; }
+            .stat-number { font-size: 28px; }
+            .step { flex-direction: column; text-align: center; align-items: center; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <div class="header-inner">
-            <div class="logo">
-                <span>📖</span>
-                <span>ללמוד איך לחשוב</span>
-            </div>
-            <div class="header-actions">
-                <div class="streak-badge">
-                    <span>🔥</span>
-                    <span id="streak-display">0</span>
-                </div>
-                <div class="avatar"></div>
-            </div>
-        </div>
-    </header>
-
-    <main>
+    <div class="landing">
+        <!-- Hero -->
         <section class="hero">
-            <h1 class="hero-title">37 ימים של חכמה</h1>
-            <p class="hero-subtitle">מסע לשיפור החשיבה וקבלת החלטות טובות יותר</p>
-            <button class="hero-cta" id="continue-btn">
-                <span>המשך להאזין</span>
+            <div class="hero-badge">🎧 37 ימים של אודיו</div>
+            <h1>למד <span>לחשוב טוב יותר</span><br>בקצב שלך</h1>
+            <p class="hero-subtitle">
+                ספר האודיו שיעזור לך להבין למה אתה מקבל החלטות גרועות,
+                ואיך לשפר את זה. 10 דקות ביום, 37 ימים.
+            </p>
+            <a href="app.html" class="hero-cta">
+                <span>התחל ללמוד בחינם</span>
                 <span>←</span>
-            </button>
+            </a>
+            <span class="hero-secondary">ללא הרשמה • ללא תשלום • מתחילים מיד</span>
         </section>
 
-        <section class="streak-section">
-            <div class="streak-icon">🔥</div>
-            <div class="streak-info">
-                <h3 id="streak-number">0 ימים</h3>
-                <p>רצף יומי</p>
+        <!-- Stats -->
+        <section class="stats-bar">
+            <div class="stat">
+                <div class="stat-number">37</div>
+                <div class="stat-label">פרקים יומיים</div>
             </div>
-            <div class="streak-days" id="streak-week"></div>
-        </section>
-
-        <section class="section">
-            <div class="progress-section">
-                <div class="progress-header">
-                    <span>התקדמות</span>
-                    <span id="progress-text">0/37</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="main-progress"></div>
-                </div>
+            <div class="stat">
+                <div class="stat-number">~10</div>
+                <div class="stat-label">דקות לפרק</div>
             </div>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">כל הפרקים</h2>
+            <div class="stat">
+                <div class="stat-number">99</div>
+                <div class="stat-label">הטיות חשיבה</div>
             </div>
-            <div class="days-grid" id="days-grid"></div>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">הסטטיסטיקות שלך</h2>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-value" id="stat-listened">0</div>
-                    <div class="stat-label">דקות האזנה</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="stat-completed">0</div>
-                    <div class="stat-label">ימים הושלמו</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="stat-streak">0</div>
-                    <div class="stat-label">רצף נוכחי</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="stat-max-streak">0</div>
-                    <div class="stat-label">רצף מקסימלי</div>
-                </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">החלטות טובות יותר</div>
             </div>
         </section>
-    </main>
 
-    <!-- Modal -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal">
-            <div class="modal-header">
-                <div>
-                    <h2 class="modal-title" id="modal-title">יום 1</h2>
-                    <p class="modal-meta" id="modal-meta">טוען...</p>
+        <!-- Features -->
+        <section class="features">
+            <h2>למה זה עובד?</h2>
+            <p class="features-subtitle">שיטה פשוטה שמתאימה לחיים עמוסים</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>האזנה בכל מקום</h3>
+                    <p>בדרך לעבודה, בזמן ספורט, לפני השינה. התוכן מגיע אליך.</p>
                 </div>
-                <button class="modal-close" onclick="closeModal()">×</button>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>רצף יומי</h3>
+                    <p>מערכת שמעודדת אותך להמשיך ללמוד כל יום ולא לשבור את הרצף.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>מעקב התקדמות</h3>
+                    <p>רואים בדיוק איפה אתם, כמה השלמתם, וכמה נשאר.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>תובנות מעשיות</h3>
+                    <p>כל פרק מסתיים עם טיפ פרקטי שאפשר ליישם מיד.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>מנות קטנות</h3>
+                    <p>10 דקות ביום זה כל מה שצריך. קל לשלב בשגרה.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>מבוסס מחקר</h3>
+                    <p>התוכן מבוסס על עשרות שנים של מחקר בפסיכולוגיה וכלכלה התנהגותית.</p>
+                </div>
             </div>
-            <div class="modal-desc" id="modal-desc"></div>
-            <div class="modal-body">
-                <div class="player">
-                    <div class="player-time">
-                        <span id="time-current">0:00</span>
-                        <span id="time-total">0:00</span>
+        </section>
+
+        <!-- How it works -->
+        <section class="how-it-works">
+            <h2>איך זה עובד?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>לוחצים על "התחל"</h3>
+                        <p>בלי הרשמה, בלי סיסמאות, בלי אימייל. פשוט מתחילים.</p>
                     </div>
-                    <div class="player-progress" id="progress-bar">
-                        <div class="player-progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>מאזינים לפרק היומי</h3>
+                        <p>כל יום פרק חדש של כ-10 דקות. מסביר הטיה אחת או יותר בצורה פשוטה עם דוגמאות.</p>
                     </div>
-                    <div class="player-controls">
-                        <button class="control-btn" onclick="skip(-15)">⏪</button>
-                        <button class="control-btn play-btn" id="play-btn" onclick="togglePlay()">▶</button>
-                        <button class="control-btn" onclick="skip(15)">⏩</button>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>מסמנים "סיימתי"</h3>
+                        <p>ההתקדמות נשמרת אוטומטית. הפרק הבא נפתח.</p>
                     </div>
-                    <button class="speed-btn" onclick="changeSpeed()" id="speed-btn">1× מהירות</button>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>שומרים על הרצף</h3>
+                        <p>כל יום שמאזינים הרצף גדל. אחרי 37 ימים - סיימתם את הספר!</p>
+                    </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal()">אחר כך</button>
-                <button class="btn btn-primary" onclick="markComplete()">סיום ✓</button>
+        </section>
+
+        <!-- Topics -->
+        <section class="topics">
+            <h2>מה תלמדו?</h2>
+            <p class="topics-subtitle">הטיות חשיבה שמשפיעות על כל החלטה בחיים</p>
+
+            <div class="topics-grid">
+                <div class="topic-tag"><span>👁️</span> הטיית הישרדות</div>
+                <div class="topic-tag"><span>🪞</span> אשליית גוף השחיין</div>
+                <div class="topic-tag"><span>💸</span> עלות שקועה</div>
+                <div class="topic-tag"><span>✅</span> הטיית אישור</div>
+                <div class="topic-tag"><span>📢</span> הוכחה חברתית</div>
+                <div class="topic-tag"><span>🔙</span> הטיית רטרוספקטיבה</div>
+                <div class="topic-tag"><span>😍</span> אפקט ההילה</div>
+                <div class="topic-tag"><span>📉</span> רגרסיה למוצע</div>
+                <div class="topic-tag"><span>🎰</span> אשליית שליטה</div>
+                <div class="topic-tag"><span>⚓</span> אפקט העיגון</div>
+                <div class="topic-tag"><span>😰</span> שנאת הפסד</div>
+                <div class="topic-tag"><span>🖼️</span> אפקט המסגור</div>
+                <div class="topic-tag"><span>👥</span> חשיבה קבוצתית</div>
+                <div class="topic-tag"><span>⏰</span> כשל התכנון</div>
+                <div class="topic-tag"><span>🔋</span> עייפות החלטות</div>
+                <div class="topic-tag"><span>➕</span> ועוד 84 הטיות...</div>
             </div>
-        </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>מוכנים להתחיל?</h2>
+            <p>37 ימים מעכשיו תקבלו החלטות טובות יותר</p>
+            <a href="app.html" class="cta-btn">
+                <span>התחל עכשיו</span>
+                <span>←</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>מבוסס על הספר "ללמוד איך לחשוב - הספר המלא"</p>
+        </footer>
     </div>
-
-    <!-- Celebration -->
-    <div class="celebration" id="celebration">
-        <div class="celebration-emoji">🎉</div>
-        <h2>מצוין!</h2>
-        <p>סיימת עוד יום בהצלחה</p>
-        <div class="celebration-stats">
-            <div class="celebration-stat">
-                <div class="celebration-stat-value" id="celeb-completed">0</div>
-                <div class="celebration-stat-label">ימים הושלמו</div>
-            </div>
-            <div class="celebration-stat">
-                <div class="celebration-stat-value" id="celeb-streak">0</div>
-                <div class="celebration-stat-label">ימים רצופים</div>
-            </div>
-        </div>
-        <button class="btn btn-primary" onclick="closeCelebration()" style="padding: 14px 56px;">המשך</button>
-    </div>
-
-    <audio id="audio" preload="metadata"></audio>
-
-    <script>
-        // Days Data - extracted from transcripts
-        const DAYS_DATA = [
-            { day: 1, title: "הטיית הישרדות", desc: "למה אנחנו רואים רק סיפורי הצלחה ומתעלמים מבית הקברות של הכישלונות? נלמד איך זה משפיע על ההחלטות שלנו." },
-            { day: 2, title: "אשליית גוף השחיין", desc: "למה אנחנו חושבים ששחייה עושה גוף מושלם, ואיך הטעות הזו משפיעה על כל ההחלטות שלנו." },
-            { day: 3, title: "עלות שקועה והוכחה חברתית", desc: "למה אנחנו ממשיכים לצפות בסרט משעמם רק כי שילמנו עליו, ואיך פופולריות מטעה אותנו." },
-            { day: 4, title: "הטיית אישור וסמכות", desc: "למה אנחנו מחפשים רק מידע שמאשש מה שאנחנו כבר מאמינים, ואיך אנחנו נכנעים לסמכות." },
-            { day: 5, title: "הטיית הזמינות", desc: "למה אנחנו חושבים שדברים שקל לזכור יותר נפוצים, ואיך זה מעוות את תפיסת הסיכון שלנו." },
-            { day: 6, title: "הטיית רטרוספקטיבה", desc: "למה אחרי שמשהו קורה אנחנו תמיד אומרים 'ידעתי שזה יקרה', ואיך זה פוגע בלמידה שלנו." },
-            { day: 7, title: "ידע אמיתי מול שוביזם", desc: "איך להבדיל בין מי שבאמת יודע למי שרק מעמיד פנים, ולמה המומחים האמיתיים יודעים להגיד 'לא יודע'." },
-            { day: 8, title: "רגרסיה למוצע", desc: "למה כאבי הגב עוברים גם בלי טיפול, ואיך מיליון קופים יכולים ליצור מיליארדר במקרה." },
-            { day: 9, title: "אפקט החביבות והבעלות", desc: "איך חביבות משפיעה על ההחלטות שלנו, ולמה דברים שאנחנו מחזיקים פתאום נהיים יקרים לנו יותר." },
-            { day: 10, title: "חשיבה קבוצתית", desc: "למה אנשים חכמים מקבלים החלטות טיפשיות כשהם יושבים יחד, וסיפור מפרץ החזירים." },
-            { day: 11, title: "כוח המחסור", desc: "למה 'אזל במלאי' עובד כל כך טוב, ואיך המשווקים משתמשים בזה נגדנו." },
-            { day: 12, title: "עוגנים ורגישות לאובדן", desc: "איך המחיר הראשון משפיע על כל מה שאחריו, ולמה הפחד להפסיד חזק מהרצון להרוויח." },
-            { day: 13, title: "בטלנות חברתית וצמיחה אקספוננציאלית", desc: "למה אנחנו עובדים פחות בקבוצות, ולמה המוח לא מבין צמיחה של 7% בשנה." },
-            { day: 14, title: "שגיאת הייחוס הבסיסית", desc: "למה אנחנו תמיד מחפשים פרצוף לכל סיפור, ואיך זה מעוות את ההבנה שלנו." },
-            { day: 15, title: "אפקט ההילה והמסלולים האלטרנטיביים", desc: "כשהיופי מסנוור אותנו, ולמה 10 מיליון דולר מרולטה רוסית שווים פחות מאותו סכום בעבודה." },
-            { day: 16, title: "אפקט המסגור", desc: "איך אותו מידע בדיוק יכול להוביל להחלטות שונות לגמרי, תלוי איך מציגים אותו." },
-            { day: 17, title: "העדפת חוסר פעילות", desc: "למה אנחנו מעדיפים לא לעשות כלום מאשר לעשות משהו פעיל, גם כשזה לא הגיוני." },
-            { day: 18, title: "קשרים מדומים ותחתוני מזל", desc: "איך המוח יוצר קשרים שלא קיימים, ולמה אנחנו תמיד עומדים בפקק ברמזור הכי ארוך." },
-            { day: 19, title: "דיסוננס קוגניטיבי ואשליית הכי", desc: "איך אנחנו מצדיקים החלטות גרועות, ולמה המילה 'כי' יכולה לעשות נסים." },
-            { day: 20, title: "עייפות החלטות", desc: "למה כדאי לקבוע פגישות חשובות בבוקר, ואיך איקאה משתמשת בזה נגדנו." },
-            { day: 21, title: "כשכסף הורס מוטיבציה", desc: "למה תשלום על משהו שאנחנו אוהבים יכול לגרום לנו לאבד עניין." },
-            { day: 22, title: "עודף מידע ואפקט המאמץ", desc: "למה יותר מידע לא תמיד עוזר, ואיך אנחנו מעריכים יותר דברים שהשקענו בהם." },
-            { day: 23, title: "חוק המספרים הקטנים", desc: "למה סטארט-אפים נראים מוכשרים יותר או פחות ממה שהם באמת, וזה רק מתמטיקה." },
-            { day: 24, title: "רגש נגד הגיון", desc: "למה כמעט כל ההחלטות שלנו מבוססות על רגש, ולמה התנדבות לפעמים היא בזבוז זמן." },
-            { day: 25, title: "כשמישהו לא מסכים איתנו", desc: "שלוש תגובות קלאסיות כשמישהו חושב אחרת מאיתנו, ולמה קשה לסגור דלתות." },
-            { day: 26, title: "אפקט השינה ודילמות מזויפות", desc: "איך המסר נשאר והמקור נעלם, ולמה שתי אפשרויות זה לפעמים שקר." },
-            { day: 27, title: "התאהבות ברעיונות שלנו", desc: "למה אנחנו אוהבים את הרעיונות שלנו יותר מדי, ואיך זה פוגע בהחלטות." },
-            { day: 28, title: "מומחיות צרה והקרנה חברתית", desc: "למה מומחיות בתחום אחד לא עוזרת בתחום אחר, ולמה אנחנו חושבים שכולם כמונו." },
-            { day: 29, title: "סיכון מול חוסר ודאות", desc: "ההבדל החשוב בין סיכון לחוסר ודאות, ולמה אנחנו תמיד בוחרים במה שמוכר." },
-            { day: 30, title: "פחד מחרטה", desc: "איך הפחד מחרטה משנה את ההחלטות שלנו, ולא תמיד לטובה." },
-            { day: 31, title: "כוח הרצון וקנאה", desc: "למה כוח הרצון הוא כמו בטרייה שנגמרת, ואיך קנאה שולטת בנו." },
-            { day: 32, title: "אשליית הקשב", desc: "למה רוב האנשים לא רואים את הגורילה בחדר, ואיך זה קשור לנהיגה עם טלפון." },
-            { day: 33, title: "כשל התכנון", desc: "למה פרויקטים תמיד לוקחים יותר זמן ממה שתכננו, וסיפור בית האופרה של סידני." },
-            { day: 34, title: "אשליית המנכל", desc: "למה הצלחת מנכלים היא הרבה פחות תלויה בכישורים ממה שאנחנו חושבים." },
-            { day: 35, title: "אשליית הסיבה האחת", desc: "למה אין סיבה אחת לכלום, ולמה קריאת חדשות יכולה להזיק." },
-            { day: 36, title: "הדרך השלילית", desc: "סוד הצלחת מיכלאנג'לו ווורן באפט - לדעת מה לא לעשות חשוב יותר מלדעת מה לעשות." },
-            { day: 37, title: "מעגל המומחיות", desc: "סיכום המסע - איך לדעת מה באמת אתם מבינים, ולמה זה קטן ממה שחשבתם." }
-        ];
-
-        const TOTAL_DAYS = 37;
-        const STORAGE_KEY = 'audiobook_progress';
-
-        let state = {
-            completedDays: [],
-            currentDay: 1,
-            streak: 0,
-            maxStreak: 0,
-            totalMinutes: 0,
-            lastListenedDate: null
-        };
-
-        const audio = document.getElementById('audio');
-        let playbackSpeed = 1;
-        let currentDayPlaying = null;
-
-        function loadState() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) state = JSON.parse(saved);
-            updateStreak();
-            updateUI();
-        }
-
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-
-        function updateStreak() {
-            const today = new Date().toDateString();
-            const yesterday = new Date(Date.now() - 86400000).toDateString();
-            if (state.lastListenedDate && state.lastListenedDate !== today && state.lastListenedDate !== yesterday) {
-                state.streak = 0;
-            }
-        }
-
-        function updateUI() {
-            state.currentDay = 1;
-            for (let i = 1; i <= TOTAL_DAYS; i++) {
-                if (!state.completedDays.includes(i)) {
-                    state.currentDay = i;
-                    break;
-                }
-            }
-            if (state.completedDays.length === TOTAL_DAYS) state.currentDay = TOTAL_DAYS;
-
-            document.getElementById('streak-display').textContent = state.streak;
-            document.getElementById('streak-number').textContent = state.streak + ' ימים';
-            document.getElementById('stat-streak').textContent = state.streak;
-            document.getElementById('stat-max-streak').textContent = state.maxStreak;
-            document.getElementById('stat-completed').textContent = state.completedDays.length;
-            document.getElementById('stat-listened').textContent = state.totalMinutes;
-
-            const progressPct = Math.round((state.completedDays.length / TOTAL_DAYS) * 100);
-            document.getElementById('main-progress').style.width = progressPct + '%';
-            document.getElementById('progress-text').textContent = `${state.completedDays.length}/${TOTAL_DAYS}`;
-
-            document.getElementById('continue-btn').onclick = () => openDay(state.currentDay);
-
-            generateDaysGrid();
-            generateStreakWeek();
-        }
-
-        function generateDaysGrid() {
-            const grid = document.getElementById('days-grid');
-            grid.innerHTML = '';
-
-            DAYS_DATA.forEach(dayData => {
-                const isCompleted = state.completedDays.includes(dayData.day);
-                const isCurrent = dayData.day === state.currentDay && !isCompleted;
-                const isLocked = dayData.day > state.currentDay && !isCompleted;
-
-                const card = document.createElement('div');
-                card.className = 'day-card';
-                if (isCompleted) card.classList.add('completed');
-                if (isCurrent) card.classList.add('current');
-                if (isLocked) card.classList.add('locked');
-
-                card.innerHTML = `
-                    <div class="day-number">${isCompleted ? '✓' : dayData.day}</div>
-                    <div class="day-content">
-                        <div class="day-title">יום ${dayData.day}: ${dayData.title}</div>
-                        <div class="day-desc">${dayData.desc}</div>
-                    </div>
-                `;
-
-                if (!isLocked) card.onclick = () => openDay(dayData.day);
-                grid.appendChild(card);
-            });
-        }
-
-        function generateStreakWeek() {
-            const container = document.getElementById('streak-week');
-            container.innerHTML = '';
-            const days = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
-            const today = new Date().getDay();
-
-            for (let i = 0; i < 7; i++) {
-                const div = document.createElement('div');
-                div.className = 'streak-day';
-                div.textContent = days[i];
-
-                const daysFromToday = (today - i + 7) % 7;
-                if (daysFromToday > 0 && daysFromToday <= state.streak) div.classList.add('done');
-                if (i === today) {
-                    div.classList.add('today');
-                    if (state.lastListenedDate === new Date().toDateString()) div.classList.add('done');
-                }
-
-                container.appendChild(div);
-            }
-        }
-
-        function openDay(dayNum) {
-            currentDayPlaying = dayNum;
-            const dayData = DAYS_DATA.find(d => d.day === dayNum);
-
-            document.getElementById('modal-title').textContent = `יום ${dayNum}: ${dayData.title}`;
-            document.getElementById('modal-meta').textContent = 'טוען...';
-            document.getElementById('modal-desc').textContent = dayData.desc;
-            document.getElementById('modal').classList.add('active');
-
-            const paddedNum = String(dayNum).padStart(2, '0');
-            audio.src = `audio/${paddedNum}_יום_${dayNum}.mp3`;
-            audio.playbackRate = playbackSpeed;
-            audio.load();
-        }
-
-        function closeModal() {
-            document.getElementById('modal').classList.remove('active');
-            audio.pause();
-        }
-
-        audio.addEventListener('loadedmetadata', () => {
-            const duration = formatTime(audio.duration);
-            document.getElementById('time-total').textContent = duration;
-            document.getElementById('modal-meta').textContent = `משך: ${duration}`;
-        });
-
-        audio.addEventListener('timeupdate', () => {
-            const pct = (audio.currentTime / audio.duration) * 100;
-            document.getElementById('progress-fill').style.width = pct + '%';
-            document.getElementById('time-current').textContent = formatTime(audio.currentTime);
-        });
-
-        audio.addEventListener('ended', () => {
-            document.getElementById('play-btn').textContent = '▶';
-        });
-
-        document.getElementById('progress-bar').addEventListener('click', (e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const pct = (e.clientX - rect.left) / rect.width;
-            audio.currentTime = pct * audio.duration;
-        });
-
-        function togglePlay() {
-            if (audio.paused) {
-                audio.play();
-                document.getElementById('play-btn').textContent = '⏸';
-            } else {
-                audio.pause();
-                document.getElementById('play-btn').textContent = '▶';
-            }
-        }
-
-        function skip(seconds) {
-            audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + seconds));
-        }
-
-        function changeSpeed() {
-            const speeds = [1, 1.25, 1.5, 2, 0.75];
-            playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
-            audio.playbackRate = playbackSpeed;
-            document.getElementById('speed-btn').textContent = `${playbackSpeed}× מהירות`;
-        }
-
-        function formatTime(seconds) {
-            if (isNaN(seconds)) return '0:00';
-            const m = Math.floor(seconds / 60);
-            const s = Math.floor(seconds % 60);
-            return `${m}:${s.toString().padStart(2, '0')}`;
-        }
-
-        function markComplete() {
-            if (currentDayPlaying && !state.completedDays.includes(currentDayPlaying)) {
-                state.completedDays.push(currentDayPlaying);
-
-                const today = new Date().toDateString();
-                const yesterday = new Date(Date.now() - 86400000).toDateString();
-
-                if (state.lastListenedDate !== today) {
-                    if (state.lastListenedDate === yesterday || state.lastListenedDate === null) {
-                        state.streak++;
-                    } else {
-                        state.streak = 1;
-                    }
-                    state.lastListenedDate = today;
-                }
-
-                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
-                state.totalMinutes += Math.round(audio.duration / 60) || 8;
-
-                saveState();
-                updateUI();
-            }
-
-            closeModal();
-            showCelebration();
-        }
-
-        function showCelebration() {
-            document.getElementById('celeb-completed').textContent = state.completedDays.length;
-            document.getElementById('celeb-streak').textContent = state.streak;
-            document.getElementById('celebration').classList.add('show');
-        }
-
-        function closeCelebration() {
-            document.getElementById('celebration').classList.remove('show');
-        }
-
-        document.addEventListener('DOMContentLoaded', loadState);
-    </script>
 </body>
 </html>
