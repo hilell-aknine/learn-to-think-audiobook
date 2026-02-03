@@ -4,264 +4,613 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ללמוד איך לחשוב - 37 ימים לחשיבה טובה יותר</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #ffffff;
-            --bg-secondary: #f5f5f7;
-            --text-primary: #1d1d1f;
-            --text-secondary: #86868b;
-            --accent: #0071e3;
-            --accent-hover: #0077ED;
-            --success: #34c759;
-            --orange: #ff9500;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a24;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8b8b9e;
+            --text-muted: #5a5a6e;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --gold: #f5a623;
+            --gold-glow: rgba(245, 166, 35, 0.3);
+            --success: #10b981;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --gradient-gold: linear-gradient(135deg, #f5a623 0%, #f59e0b 100%);
+            --gradient-mesh: radial-gradient(ellipse at 20% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                            radial-gradient(ellipse at 80% 100%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Heebo', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text-primary);
-            line-height: 1.6;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* Landing Page */
-        .landing {
+        body {
+            font-family: 'Rubik', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Animated Background */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            background: var(--gradient-mesh);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(99, 102, 241, 0.2);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(168, 85, 247, 0.15);
+            bottom: 20%;
+            left: -100px;
+            animation-delay: -10s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(245, 166, 35, 0.1);
+            top: 50%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 10px) scale(1.02); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease 0.5s forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-cta {
+            padding: 12px 28px;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        /* Hero Section */
+        .hero {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 80px 24px 60px;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
+            padding: 120px 24px 80px;
+            position: relative;
         }
 
         .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            background: linear-gradient(135deg, #fff7ed, #ffedd5);
-            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(245, 166, 35, 0.1);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            border-radius: 100px;
             font-size: 14px;
-            font-weight: 600;
-            color: #c2410c;
-            margin-bottom: 24px;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero h1 {
-            font-size: 52px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 16px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
             line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1s forwards;
         }
 
         .hero h1 span {
-            background: linear-gradient(135deg, var(--accent), #5856d6);
+            background: var(--gradient-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--gradient-primary);
+            opacity: 0.3;
+            border-radius: 4px;
+            z-index: -1;
         }
 
         .hero-subtitle {
-            font-size: 20px;
+            font-size: clamp(18px, 2.5vw, 24px);
             color: var(--text-secondary);
             max-width: 600px;
-            margin: 0 auto 40px;
+            margin: 0 auto 48px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.2s forwards;
         }
 
-        .hero-cta {
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.4s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 36px;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 30px var(--accent-glow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 40px var(--accent-glow);
+        }
+
+        .btn-primary .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover .arrow {
+            transform: translateX(-4px);
+        }
+
+        .btn-secondary {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 16px 32px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 980px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
+            padding: 18px 36px;
+            background: transparent;
+            color: var(--text-primary);
             text-decoration: none;
+            border-radius: 100px;
+            font-size: 17px;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
             transition: all 0.3s ease;
         }
 
-        .hero-cta:hover {
-            background: var(--accent-hover);
-            transform: scale(1.02);
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.3);
         }
 
-        .hero-secondary {
-            display: block;
-            margin-top: 16px;
-            color: var(--text-secondary);
+        .hero-note {
+            margin-top: 24px;
             font-size: 14px;
+            color: var(--text-muted);
+            opacity: 0;
+            animation: fadeUp 1s ease 1.6s forwards;
         }
 
-        /* Stats Bar */
-        .stats-bar {
+        .hero-note span {
+            margin: 0 12px;
+            opacity: 0.5;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            justify-content: center;
-            gap: 48px;
-            padding: 40px 24px;
-            background: var(--text-primary);
-            color: white;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 12px;
+            opacity: 0;
+            animation: fadeUp 1s ease 2s forwards, bounce 2s ease-in-out infinite 3s;
         }
 
-        .stat {
-            text-align: center;
+        .scroll-indicator .mouse {
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            position: relative;
         }
 
-        .stat-number {
-            font-size: 36px;
-            font-weight: 700;
+        .scroll-indicator .mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 2px;
+            animation: scrollWheel 1.5s ease-in-out infinite;
         }
 
-        .stat-label {
-            font-size: 14px;
-            opacity: 0.7;
+        @keyframes scrollWheel {
+            0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 0.3; transform: translateX(-50%) translateY(10px); }
         }
 
-        /* Features */
-        .features {
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Stats Section */
+        .stats {
             padding: 80px 24px;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
             max-width: 1000px;
             margin: 0 auto;
         }
 
-        .features h2 {
+        .stat-item {
             text-align: center;
-            font-size: 36px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-item.visible {
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 56px);
             font-weight: 700;
             margin-bottom: 16px;
         }
 
-        .features-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
+        .section-subtitle {
             font-size: 18px;
-            margin-bottom: 60px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
         }
 
         .feature-card {
-            padding: 32px;
-            background: var(--bg-secondary);
-            border-radius: 20px;
-            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card.visible {
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
         }
 
         .feature-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
+            width: 64px;
+            height: 64px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+            position: relative;
         }
 
         .feature-card h3 {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
             color: var(--text-secondary);
             font-size: 15px;
+            line-height: 1.7;
         }
 
-        /* How it works */
+        /* How It Works */
         .how-it-works {
-            padding: 80px 24px;
-            background: var(--bg-secondary);
+            padding: 120px 24px;
+            background: var(--bg-card);
+            position: relative;
         }
 
-        .how-it-works h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 60px;
+        .how-it-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
         }
 
-        .steps {
-            max-width: 800px;
+        .steps-container {
+            max-width: 900px;
             margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
         }
 
         .step {
             display: flex;
-            gap: 24px;
+            gap: 40px;
             align-items: flex-start;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateX(40px);
         }
 
+        .step.visible {
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .step:last-child { margin-bottom: 0; }
+
         .step-number {
-            width: 48px;
-            height: 48px;
-            background: var(--accent);
-            color: white;
-            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
             font-weight: 700;
             flex-shrink: 0;
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .step-content {
+            padding-top: 12px;
         }
 
         .step-content h3 {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 8px;
         }
 
         .step-content p {
             color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
         }
 
-        /* What you'll learn */
+        /* Topics Section */
         .topics {
-            padding: 80px 24px;
-            max-width: 1000px;
+            padding: 120px 24px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .topics h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .topics-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 18px;
-            margin-bottom: 48px;
-        }
-
         .topics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
         }
 
         .topic-tag {
-            padding: 16px 20px;
-            background: var(--bg-secondary);
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 500;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
+            padding: 14px 24px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .topic-tag.visible {
+            animation: popIn 0.4s ease forwards;
+        }
+
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .topic-tag:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-2px);
         }
 
         .topic-tag span {
@@ -270,213 +619,301 @@
 
         /* CTA Section */
         .cta-section {
-            padding: 80px 24px;
-            background: linear-gradient(135deg, var(--accent), #5856d6);
+            padding: 120px 24px;
             text-align: center;
-            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+        }
+
+        .cta-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient-primary);
+            filter: blur(150px);
+            opacity: 0.3;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
         }
 
         .cta-section h2 {
-            font-size: 36px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 56px);
             font-weight: 700;
             margin-bottom: 16px;
         }
 
         .cta-section p {
-            font-size: 18px;
-            opacity: 0.9;
-            margin-bottom: 32px;
-        }
-
-        .cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 32px;
-            background: white;
-            color: var(--accent);
-            border: none;
-            border-radius: 980px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .cta-btn:hover {
-            transform: scale(1.02);
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
         }
 
         /* Footer */
         footer {
             padding: 40px 24px;
             text-align: center;
-            color: var(--text-secondary);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            color: var(--text-muted);
             font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
-            .hero-subtitle { font-size: 17px; }
-            .features h2, .how-it-works h2, .topics h2, .cta-section h2 { font-size: 28px; }
-            .stats-bar { gap: 32px; }
-            .stat-number { font-size: 28px; }
-            .step { flex-direction: column; text-align: center; align-items: center; }
+            nav { padding: 16px 20px; }
+            .logo { font-size: 18px; }
+            .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+            .nav-cta { padding: 10px 20px; font-size: 14px; }
+
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .stat-number { font-size: 40px; }
+
+            .step { flex-direction: column; gap: 20px; text-align: center; align-items: center; }
+            .step-number { width: 60px; height: 60px; font-size: 24px; }
+
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card { padding: 30px; }
+
+            .scroll-indicator { display: none; }
         }
     </style>
 </head>
 <body>
-    <div class="landing">
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-badge">🎧 37 ימים של אודיו</div>
-            <h1>למד <span>לחשוב טוב יותר</span><br>בקצב שלך</h1>
-            <p class="hero-subtitle">
-                ספר האודיו שיעזור לך להבין למה אתה מקבל החלטות גרועות,
-                ואיך לשפר את זה. 10 דקות ביום, 37 ימים.
-            </p>
-            <a href="app.html" class="hero-cta">
-                <span>התחל ללמוד בחינם</span>
-                <span>←</span>
-            </a>
-            <span class="hero-secondary">ללא הרשמה • ללא תשלום • מתחילים מיד</span>
-        </section>
+    <div class="bg-mesh">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
 
-        <!-- Stats -->
-        <section class="stats-bar">
-            <div class="stat">
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🧠</div>
+            <span>ללמוד איך לחשוב</span>
+        </div>
+        <a href="app.html" class="nav-cta">התחל עכשיו</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>🎧</span>
+            <span>37 ימים של אודיו</span>
+        </div>
+        <h1>למד <span>לחשוב טוב יותר</span><br>בקצב שלך</h1>
+        <p class="hero-subtitle">
+            ספר האודיו שיעזור לך להבין למה אתה מקבל החלטות גרועות,
+            ואיך לשפר את זה. 10 דקות ביום, 37 ימים.
+        </p>
+        <div class="hero-actions">
+            <a href="app.html" class="btn-primary">
+                <span>התחל ללמוד בחינם</span>
+                <span class="arrow">←</span>
+            </a>
+            <a href="#how-it-works" class="btn-secondary">
+                <span>איך זה עובד?</span>
+            </a>
+        </div>
+        <p class="hero-note">
+            ללא הרשמה<span>•</span>ללא תשלום<span>•</span>מתחילים מיד
+        </p>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>גלול למטה</span>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
                 <div class="stat-number">37</div>
                 <div class="stat-label">פרקים יומיים</div>
             </div>
-            <div class="stat">
+            <div class="stat-item">
                 <div class="stat-number">~10</div>
                 <div class="stat-label">דקות לפרק</div>
             </div>
-            <div class="stat">
+            <div class="stat-item">
                 <div class="stat-number">99</div>
                 <div class="stat-label">הטיות חשיבה</div>
             </div>
-            <div class="stat">
+            <div class="stat-item">
                 <div class="stat-number">∞</div>
                 <div class="stat-label">החלטות טובות יותר</div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Features -->
-        <section class="features">
-            <h2>למה זה עובד?</h2>
-            <p class="features-subtitle">שיטה פשוטה שמתאימה לחיים עמוסים</p>
+    <section class="features">
+        <div class="section-header">
+            <span class="section-label">למה זה עובד</span>
+            <h2 class="section-title">שיטה פשוטה שמתאימה לחיים עמוסים</h2>
+            <p class="section-subtitle">למידה יעילה שלא דורשת שינוי בשגרה</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>האזנה בכל מקום</h3>
+                <p>בדרך לעבודה, בזמן ספורט, לפני השינה. התוכן מגיע אליך בלי להפריע לשגרה.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>רצף יומי</h3>
+                <p>מערכת שמעודדת אותך להמשיך ללמוד כל יום ולבנות הרגל חדש של חשיבה טובה יותר.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>מעקב התקדמות</h3>
+                <p>רואים בדיוק איפה אתם במסע, כמה השלמתם, וכמה נשאר עד שתסיימו.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>תובנות מעשיות</h3>
+                <p>כל פרק מסתיים עם טיפ פרקטי שאפשר ליישם מיד בחיים האמיתיים.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>מנות קטנות</h3>
+                <p>10 דקות ביום זה כל מה שצריך. קצר מספיק כדי להתמיד, ארוך מספיק כדי ללמוד.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>מבוסס מחקר</h3>
+                <p>התוכן מבוסס על עשרות שנים של מחקר בפסיכולוגיה קוגניטיבית וכלכלה התנהגותית.</p>
+            </div>
+        </div>
+    </section>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎧</div>
-                    <h3>האזנה בכל מקום</h3>
-                    <p>בדרך לעבודה, בזמן ספורט, לפני השינה. התוכן מגיע אליך.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔥</div>
-                    <h3>רצף יומי</h3>
-                    <p>מערכת שמעודדת אותך להמשיך ללמוד כל יום ולא לשבור את הרצף.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>מעקב התקדמות</h3>
-                    <p>רואים בדיוק איפה אתם, כמה השלמתם, וכמה נשאר.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>תובנות מעשיות</h3>
-                    <p>כל פרק מסתיים עם טיפ פרקטי שאפשר ליישם מיד.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>מנות קטנות</h3>
-                    <p>10 דקות ביום זה כל מה שצריך. קל לשלב בשגרה.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🧠</div>
-                    <h3>מבוסס מחקר</h3>
-                    <p>התוכן מבוסס על עשרות שנים של מחקר בפסיכולוגיה וכלכלה התנהגותית.</p>
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <span class="section-label">איך זה עובד</span>
+            <h2 class="section-title">ארבעה צעדים פשוטים</h2>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>לוחצים על "התחל"</h3>
+                    <p>בלי הרשמה, בלי סיסמאות, בלי אימייל. פשוט לוחצים ומתחילים ללמוד מיד.</p>
                 </div>
             </div>
-        </section>
-
-        <!-- How it works -->
-        <section class="how-it-works">
-            <h2>איך זה עובד?</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>לוחצים על "התחל"</h3>
-                        <p>בלי הרשמה, בלי סיסמאות, בלי אימייל. פשוט מתחילים.</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>מאזינים לפרק היומי</h3>
-                        <p>כל יום פרק חדש של כ-10 דקות. מסביר הטיה אחת או יותר בצורה פשוטה עם דוגמאות.</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>מסמנים "סיימתי"</h3>
-                        <p>ההתקדמות נשמרת אוטומטית. הפרק הבא נפתח.</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>שומרים על הרצף</h3>
-                        <p>כל יום שמאזינים הרצף גדל. אחרי 37 ימים - סיימתם את הספר!</p>
-                    </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>מאזינים לפרק היומי</h3>
+                    <p>כל יום פרק חדש של כ-10 דקות. מסביר הטיה אחת או יותר בצורה פשוטה עם דוגמאות מהחיים.</p>
                 </div>
             </div>
-        </section>
-
-        <!-- Topics -->
-        <section class="topics">
-            <h2>מה תלמדו?</h2>
-            <p class="topics-subtitle">הטיות חשיבה שמשפיעות על כל החלטה בחיים</p>
-
-            <div class="topics-grid">
-                <div class="topic-tag"><span>👁️</span> הטיית הישרדות</div>
-                <div class="topic-tag"><span>🪞</span> אשליית גוף השחיין</div>
-                <div class="topic-tag"><span>💸</span> עלות שקועה</div>
-                <div class="topic-tag"><span>✅</span> הטיית אישור</div>
-                <div class="topic-tag"><span>📢</span> הוכחה חברתית</div>
-                <div class="topic-tag"><span>🔙</span> הטיית רטרוספקטיבה</div>
-                <div class="topic-tag"><span>😍</span> אפקט ההילה</div>
-                <div class="topic-tag"><span>📉</span> רגרסיה למוצע</div>
-                <div class="topic-tag"><span>🎰</span> אשליית שליטה</div>
-                <div class="topic-tag"><span>⚓</span> אפקט העיגון</div>
-                <div class="topic-tag"><span>😰</span> שנאת הפסד</div>
-                <div class="topic-tag"><span>🖼️</span> אפקט המסגור</div>
-                <div class="topic-tag"><span>👥</span> חשיבה קבוצתית</div>
-                <div class="topic-tag"><span>⏰</span> כשל התכנון</div>
-                <div class="topic-tag"><span>🔋</span> עייפות החלטות</div>
-                <div class="topic-tag"><span>➕</span> ועוד 84 הטיות...</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>מסמנים "סיימתי"</h3>
+                    <p>ההתקדמות נשמרת אוטומטית בדפדפן. הפרק הבא נפתח ומחכה לכם.</p>
+                </div>
             </div>
-        </section>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>שומרים על הרצף</h3>
+                    <p>כל יום שמאזינים הרצף גדל. אחרי 37 ימים - סיימתם את הספר והפכתם לחושבים טובים יותר!</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <!-- CTA -->
-        <section class="cta-section">
+    <section class="topics">
+        <div class="section-header">
+            <span class="section-label">מה תלמדו</span>
+            <h2 class="section-title">הטיות חשיבה שמשפיעות על כל החלטה</h2>
+            <p class="section-subtitle">99 הטיות שמונעות ממך לחשוב בצורה ברורה</p>
+        </div>
+        <div class="topics-grid">
+            <div class="topic-tag"><span>👁️</span>הטיית הישרדות</div>
+            <div class="topic-tag"><span>🪞</span>אשליית גוף השחיין</div>
+            <div class="topic-tag"><span>💸</span>עלות שקועה</div>
+            <div class="topic-tag"><span>✅</span>הטיית אישור</div>
+            <div class="topic-tag"><span>📢</span>הוכחה חברתית</div>
+            <div class="topic-tag"><span>🔙</span>הטיית רטרוספקטיבה</div>
+            <div class="topic-tag"><span>😍</span>אפקט ההילה</div>
+            <div class="topic-tag"><span>📉</span>רגרסיה למוצע</div>
+            <div class="topic-tag"><span>🎰</span>אשליית שליטה</div>
+            <div class="topic-tag"><span>⚓</span>אפקט העיגון</div>
+            <div class="topic-tag"><span>😰</span>שנאת הפסד</div>
+            <div class="topic-tag"><span>🖼️</span>אפקט המסגור</div>
+            <div class="topic-tag"><span>👥</span>חשיבה קבוצתית</div>
+            <div class="topic-tag"><span>⏰</span>כשל התכנון</div>
+            <div class="topic-tag"><span>🔋</span>עייפות החלטות</div>
+            <div class="topic-tag"><span>➕</span>ועוד 84 הטיות...</div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-glow"></div>
+        <div class="cta-content">
             <h2>מוכנים להתחיל?</h2>
             <p>37 ימים מעכשיו תקבלו החלטות טובות יותר</p>
-            <a href="app.html" class="cta-btn">
+            <a href="app.html" class="btn-primary">
                 <span>התחל עכשיו</span>
-                <span>←</span>
+                <span class="arrow">←</span>
             </a>
-        </section>
+        </div>
+    </section>
 
-        <!-- Footer -->
-        <footer>
-            <p>מבוסס על הספר "ללמוד איך לחשוב - הספר המלא"</p>
-        </footer>
-    </div>
+    <footer>
+        <p>מבוסס על הספר "ללמוד איך לחשוב - הספר המלא"</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.stat-item, .feature-card, .step, .topic-tag').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
